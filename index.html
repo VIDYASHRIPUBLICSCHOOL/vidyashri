@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidyashri Public School</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Vidyashri%20Public%20School%22,%22short_name%22:%22Vidyashri%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23800020%22,%22theme_color%22:%22%23800020%22}">
+
+    <style>
+        :root {
+            --maroon: #800020;
+            --gold: #D4AF37;
+            --bg-color: #f4f6f9;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 80px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Fixed App Header matching School Logo Colors */
+        .app-header {
+            background: linear-gradient(135deg, var(--maroon), #500014);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .app-header p {
+            margin: 4px 0 0 0;
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Clean Interface Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--maroon);
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Setup Form elements */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 15px;
+            color: var(--text-color);
+            background-color: #fff;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--maroon);
+        }
+
+        button.btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--maroon), #990026);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(128,0,32,0.2);
+        }
+
+        button.btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Profile Badge */
+        .student-profile-bar {
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            border-left: 5px solid var(--maroon);
+        }
+
+        .student-info h4 { margin: 0; font-size: 14px; color: var(--text-color); }
+        .student-info p { margin: 2px 0 0 0; font-size: 11px; color: #7f8c8d; }
+
+        /* Progress List Styles */
+        .weekly-report {
+            background: #fffdf6;
+            border: 1px solid #fcf3d7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .report-body p {
+            margin: 6px 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Media Elements */
+        .media-item {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 12px;
+            background: #eaeaea;
+            position: relative;
+        }
+
+        .media-item img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        .video-card {
+            background: #111;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        .video-card a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        /* Secure Bottom Navigation Menu */
+        .bottom-menu {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            border-top: 1px solid #e2e8f0;
+            padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px) 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.04);
+            z-index: 100;
+        }
+
+        .menu-item {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .menu-item.active {
+            color: var(--maroon);
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            font-size: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-header">
+        <h1>Vidyashri Public School</h1>
+        <p>Shridham • Excellent Education</p>
+    </div>
+
+    <div class="container">
+        
+        <div id="setup-view" class="card">
+            <h2>🔒 Secure Parent Registration</h2>
+            <p style="font-size: 13px; color: #64748b; margin-top: -5px; line-height: 1.4;">
+                Please enter your details to verify your smartphone setup. This information is saved privately on your device.
+            </p>
+            
+            <div class="form-group">
+                <label>PARENT'S FULL NAME</label>
+                <input type="text" id="parentNameInput" placeholder="e.g., Rajesh Sharma">
+            </div>
+            
+            <div class="form-group">
+                <label>CHILD'S FULL NAME</label>
+                <input type="text" id="childNameInput" placeholder="e.g., Amit Sharma">
+            </div>
+            
+            <div class="form-group">
+                <label>CHILD'S DATE OF BIRTH</label>
+                <input type="date" id="dobInput">
+            </div>
+            
+            <button class="btn-primary" onclick="completeSetup()">Register & Access App</button>
+        </div>
+
+        <div id="app-view" class="hidden">
+            
+            <div class="student-profile-bar">
+                <div class="student-info">
+                    <h4 id="displayStudentName">Student Name</h4>
+                    <p id="displayParentInfo">Parent Account Setup</p>
+                </div>
+            </div>
+
+            <div id="page-progress">
+                <div class="card">
+                    <h2>📜 Weekly Classroom Updates</h2>
+                    <p style="font-size: 12px; color: #64748b; margin-top:-5px;">Updated every week by the class teachers.</p>
+                    
+                    <div class="weekly-report">
+                        <div class="report-header">
+                            <span>Status: Completed</span>
+                            <span>Week Ending: June 19, 2026</span>
+                        </div>
+                        <div class="report-body">
+                            <p><strong>📖 Studies Covered:</strong> Mathematics: Decimals exercise 4.2. English Grammar: Nouns & Pronouns chapter worksheets completed. Hindi: Dictation exam taken.</p>
+                            <p><strong>📝 Homework Due:</strong> Complete science diagram notebook page 24 for Monday inspection.</p>
+                            <p><strong>💡 Performance Remark:</strong> Child shows high engagement during mental math exercises. Needs minor writing speed improvements.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-media" class="hidden">
+                <div class="card">
+                    <h2>🏗️ Shridham Campus Construction</h2>
+                    <p style="font-size: 12px; color: #64748b; margin-top:-5px;">Tracking our infrastructure developments.</p>
+                    <div class="media-item">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600" alt="New Building Campus Construction Phase">
+                    </div>
+                    <p style="font-size: 13px; margin: 10px 0 0 0; line-height: 1.4; color: #475569;">
+                        Plastering work and window fittings are moving forward smoothly on the primary block section.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>🎥 Video Activities Highlights</h2>
+                    <p style="font-size: 12px; color: #64748b; margin-top:-5px;">Video streams from internal functions.</p>
+                    <div class="video-card">
+                        <div style="font-size: 24px;">🏆</div>
+                        <div style="font-weight: 600; margin-top: 5px; font-size: 14px;">Annual Science Exhibition Showcase</div>
+                        <a href="https://www.youtube.com" target="_blank">▶ Play Video Highlight</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="nav-menu" class="bottom-menu hidden">
+        <button class="menu-item active" id="tab-prog" onclick="navigateTo('progress')">
+            <span class="menu-icon">📜</span>
+            <span>Study Progress</span>
+        </button>
+        <button class="menu-item" id="tab-media" onclick="navigateTo('media')">
+            <span class="menu-icon">🖼️</span>
+            <span>Campus Media</span>
+        </button>
+    </div>
+
+    <script>
+        // Check system local application state configuration on load
+        window.onload = function() {
+            if (localStorage.getItem('vps_authenticated') === 'true') {
+                showAppMainDashboard();
+            }
+        }
+
+        // Executed once parent completes configuration registration
+        function completeSetup() {
+            const pName = document.getElementById('parentNameInput').value.trim();
+            const cName = document.getElementById('childNameInput').value.trim();
+            const dob = document.getElementById('dobInput').value;
+
+            if (!pName || !cName || !dob) {
+                alert('Please fill out your names and select a date of birth to protect your account security access profile.');
+                return;
+            }
+
+            // Secure local storage execution inside browser instance
+            localStorage.setItem('vps_parent_name', pName);
+            localStorage.setItem('vps_child_name', cName);
+            localStorage.setItem('vps_child_dob', dob);
+            localStorage.setItem('vps_authenticated', 'true');
+
+            showAppMainDashboard();
+        }
+
+        // Render main content layer screens
+        function showAppMainDashboard() {
+            document.getElementById('setup-view').classList.add('hidden');
+            document.getElementById('app-view').classList.remove('hidden');
+            document.getElementById('nav-menu').classList.remove('hidden');
+
+            // Map local user identity profiles to structural headers
+            document.getElementById('displayStudentName').innerText = "👦 Student: " + localStorage.getItem('vps_child_name');
+            document.getElementById('displayParentInfo').innerText = "Verified Parent: " + localStorage.getItem('vps_parent_name');
+        }
+
+        // Navigation Controller logic layer
+        function navigateTo(targetPage) {
+            const progPage = document.getElementById('page-progress');
+            const mediaPage = document.getElementById('page-media');
+            const tabProg = document.getElementById('tab-prog');
+            const tabMedia = document.getElementById('tab-media');
+
+            if (targetPage === 'progress') {
+                progPage.classList.remove('hidden');
+                mediaPage.classList.add('hidden');
+                tabProg.classList.add('active');
+                tabMedia.classList.remove('active');
+            } else {
+                progPage.classList.add('hidden');
+                mediaPage.classList.remove('hidden');
+                tabProg.classList.remove('active');
+                tabMedia.classList.add('active');
+            }
+            // Scroll interface clean to upper window positions on view swaps
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
